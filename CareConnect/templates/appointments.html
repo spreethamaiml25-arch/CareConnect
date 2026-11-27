@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-flask"></i> Demonstration booking</span>
+        <h1>Book an Appointment</h1>
+        <p>Pick a service, a date and a time to request a demo appointment.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+
+        {% if confirmation %}
+        <!-- Confirmation screen -->
+        <div class="confirm-card">
+            <div class="icon-circle green big"><i class="fa-solid fa-check"></i></div>
+            <h2>Appointment requested!</h2>
+            <p>Thank you, {{ confirmation.name }}. Your demo booking has been saved.</p>
+
+            <ul class="confirm-details">
+                <li><span>Reference</span> <strong>{{ confirmation.reference }}</strong></li>
+                <li><span>Service</span> <strong>{{ confirmation.service_name }}</strong></li>
+                <li><span>Date</span> <strong>{{ confirmation.date_display }}</strong></li>
+                <li><span>Time</span> <strong>{{ confirmation.time }}</strong></li>
+                <li><span>Phone</span> <strong>{{ confirmation.phone }}</strong></li>
+                <li><span>Status</span> <strong><span class="status-badge low">{{ confirmation.status }}</span></strong></li>
+            </ul>
+
+            <p class="small-note">This is a demonstration only. No real appointment has been booked.</p>
+
+            <div class="confirm-actions">
+                <a href="{{ url_for('appointments') }}" class="btn"><i class="fa-solid fa-plus"></i> Book another</a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline"><i class="fa-solid fa-house"></i> Back to Home</a>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Booking form -->
+        <div class="demo-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>This is a demonstration booking system. Nothing you enter here creates a real appointment.</span>
+        </div>
+
+        <div class="form-card">
+            <h2>Appointment details</h2>
+            <p>All fields are required.</p>
+
+            {% if errors %}
+            <div class="error-box">
+                <strong><i class="fa-solid fa-circle-exclamation"></i> Please fix the following:</strong>
+                <ul>
+                    {% for e in errors %}
+                    <li>{{ e }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('appointments') }}">
+                <div class="form-grid">
+                    <div class="filter-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name" value="{{ form.name }}"
+                               placeholder="e.g. Asha Rao" minlength="2" required>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" value="{{ form.phone }}"
+                               placeholder="10-digit number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="filter-group full">
+                        <label for="service">Service</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            {% for s in services %}
+                            <option value="{{ s.id }}" {% if form.service == s.id|string %}selected{% endif %}>
+                                {{ s.name }} - {{ s.duration }} min - ₹{{ s.price }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="date">Preferred date</label>
+                        <input type="date" id="date" name="date" value="{{ form.date }}" min="{{ today }}" required>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="time">Preferred time</label>
+                        <select id="time" name="time" required>
+                            <option value="">Select a time</option>
+                            {% for slot in time_slots %}
+                            <option value="{{ slot }}" {% if form.time == slot %}selected{% endif %}>{{ slot }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-wide"><i class="fa-solid fa-calendar-check"></i> Request appointment</button>
+            </form>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

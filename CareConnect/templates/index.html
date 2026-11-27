@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container hero-inner">
+        <span class="badge"><i class="fa-solid fa-flask"></i> College demonstration project</span>
+        <h1>Healthcare, <span class="highlight">connected</span> in one place.</h1>
+        <p class="hero-text">
+            Explore medicines, find pharmacies, check hospital availability and book
+            wellness appointments, all from one simple platform.
+        </p>
+
+        <form class="search-box" action="{{ url_for('search') }}" method="get">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="q" placeholder="Search for a medicine, pharmacy or hospital..." required>
+            <select name="category" aria-label="Search category">
+                <option value="medicines">Medicines</option>
+                <option value="pharmacies">Pharmacies</option>
+                <option value="hospitals">Hospitals</option>
+            </select>
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        <div class="quick-links">
+            <span>Quick access:</span>
+            <a href="{{ url_for('medicines', q='Paracetamol') }}">Paracetamol</a>
+            <a href="{{ url_for('hospitals') }}">Hospital beds</a>
+            <a href="{{ url_for('wellness') }}">Physiotherapy</a>
+        </div>
+    </div>
+</section>
+
+<!-- Feature cards -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Everything you need</h2>
+        <p class="section-subtitle">Four tools, one platform.</p>
+
+        <div class="card-grid">
+            <a href="{{ url_for('medicines') }}" class="feature-card">
+                <div class="icon-circle teal"><i class="fa-solid fa-pills"></i></div>
+                <h3>Explore Medicines</h3>
+                <p>Browse medicines with price, strength and stock status.</p>
+                <span class="card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{{ url_for('pharmacies') }}" class="feature-card">
+                <div class="icon-circle blue"><i class="fa-solid fa-store"></i></div>
+                <h3>Nearby Pharmacies</h3>
+                <p>Find pharmacies, their distance and the medicines they stock.</p>
+                <span class="card-link">Find pharmacies <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{{ url_for('hospitals') }}" class="feature-card">
+                <div class="icon-circle red"><i class="fa-solid fa-hospital"></i></div>
+                <h3>Hospital Availability</h3>
+                <p>View sample ICU and general bed availability by hospital.</p>
+                <span class="card-link">View hospitals <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="{{ url_for('wellness') }}" class="feature-card">
+                <div class="icon-circle green"><i class="fa-solid fa-spa"></i></div>
+                <h3>Wellness &amp; Appointments</h3>
+                <p>Physiotherapy, chiropractic care, consultations and more.</p>
+                <span class="card-link">See services <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured services -->
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="section-title">Featured services</h2>
+        <p class="section-subtitle">Popular wellness services you can book (demo).</p>
+
+        <div class="card-grid three">
+            <div class="service-card">
+                <i class="fa-solid fa-person-walking"></i>
+                <h3>Physiotherapy</h3>
+                <p>Recovery and mobility sessions with trained therapists.</p>
+                <a href="{{ url_for('appointments') }}" class="btn btn-outline">Book now</a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-bone"></i>
+                <h3>Chiropractic Care</h3>
+                <p>Back and posture care focused on spine health.</p>
+                <a href="{{ url_for('appointments') }}" class="btn btn-outline">Book now</a>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Massage &amp; Relaxation</h3>
+                <p>Relaxing sessions to reduce stress and muscle tension.</p>
+                <a href="{{ url_for('appointments') }}" class="btn btn-outline">Book now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

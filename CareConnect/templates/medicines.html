@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Medicines{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-flask"></i> Demonstration data</span>
+        <h1>Explore Medicines</h1>
+        <p>Search, filter and sort sample medicines by availability and price.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+
+        <div class="demo-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>This is sample demonstration data, not real pharmacy inventory. Prices and stock are made up.</span>
+        </div>
+
+        <!-- Search / filter / sort form -->
+        <form class="filter-bar" method="get" action="{{ url_for('medicines') }}">
+            <div class="filter-group">
+                <label for="q">Search by name</label>
+                <input type="text" id="q" name="q" value="{{ query }}" placeholder="e.g. Paracetamol">
+            </div>
+
+            <div class="filter-group">
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability">
+                    <option value="all" {% if availability == 'all' %}selected{% endif %}>All</option>
+                    <option value="in_stock" {% if availability == 'in_stock' %}selected{% endif %}>In Stock</option>
+                    <option value="low_stock" {% if availability == 'low_stock' %}selected{% endif %}>Low Stock</option>
+                    <option value="out_of_stock" {% if availability == 'out_of_stock' %}selected{% endif %}>Out of Stock</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sort">Sort by price</label>
+                <select id="sort" name="sort">
+                    <option value="default" {% if sort == 'default' %}selected{% endif %}>Default order</option>
+                    <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Low to High</option>
+                    <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>High to Low</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Apply</button>
+                <a href="{{ url_for('medicines') }}" class="reset-link">Reset</a>
+            </div>
+        </form>
+
+        <p class="results-info">Showing <strong>{{ medicines|length }}</strong> of {{ total }} medicines</p>
+
+        {% if medicines %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Strength</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in medicines %}
+                    <tr>
+                        <td class="med-name">{{ m.name }}</td>
+                        <td>{{ m.strength }}</td>
+                        <td>₹{{ "%.2f"|format(m.price) }}</td>
+                        <td>{{ m.stock }} units</td>
+                        <td><span class="status-badge {{ m.status_class }}">{{ m.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>No medicines found</h3>
+            <p>Try a different name or change the filters.</p>
+            <a href="{{ url_for('medicines') }}" class="btn">Show all medicines</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

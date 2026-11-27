@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Pharmacies{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-flask"></i> Demonstration data</span>
+        <h1>Nearby Pharmacies</h1>
+        <p>Find pharmacies, see how far they are and which medicines they stock.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+
+        <div class="demo-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>All pharmacies, distances, phone numbers and stock shown here are fictional sample data. Distances are measured from a made-up demo location. No GPS or live location is used.</span>
+        </div>
+
+        <!-- Search / filter / sort form -->
+        <form class="filter-bar" method="get" action="{{ url_for('pharmacies') }}">
+            <div class="filter-group">
+                <label for="q">Search by pharmacy name</label>
+                <input type="text" id="q" name="q" value="{{ query }}" placeholder="e.g. MediCare">
+            </div>
+
+            <div class="filter-group">
+                <label for="medicine">Has medicine</label>
+                <select id="medicine" name="medicine">
+                    <option value="all" {% if medicine == 'all' %}selected{% endif %}>Any medicine</option>
+                    {% for name in medicine_names %}
+                    <option value="{{ name }}" {% if medicine == name %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sort">Sort by</label>
+                <select id="sort" name="sort">
+                    <option value="default" {% if sort == 'default' %}selected{% endif %}>Default order</option>
+                    <option value="distance" {% if sort == 'distance' %}selected{% endif %}>Distance (nearest first)</option>
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Apply</button>
+                <a href="{{ url_for('pharmacies') }}" class="reset-link">Reset</a>
+            </div>
+        </form>
+
+        <p class="results-info">Showing <strong>{{ pharmacies|length }}</strong> of {{ total }} pharmacies</p>
+
+        {% if pharmacies %}
+        <div class="pharmacy-grid">
+            {% for p in pharmacies %}
+            <div class="pharmacy-card">
+                <div class="pharmacy-top">
+                    <div class="icon-circle blue"><i class="fa-solid fa-store"></i></div>
+                    <div>
+                        <h3>{{ p.name }}</h3>
+                        <span class="status-badge {{ p.status_class }}">{{ p.status }}</span>
+                    </div>
+                </div>
+
+                <ul class="pharmacy-info">
+                    <li><i class="fa-solid fa-location-dot"></i> {{ p.address }}</li>
+                    <li><i class="fa-solid fa-route"></i> {{ "%.1f"|format(p.distance) }} km from demo location</li>
+                    <li><i class="fa-solid fa-phone"></i> {{ p.phone }} <small>(demo number)</small></li>
+                </ul>
+
+                <h4>Medicines available</h4>
+                <div class="chips">
+                    {% for med in p.medicines %}
+                    <span class="chip {% if med == medicine %}chip-match{% endif %}">{{ med }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fa-solid fa-store-slash"></i>
+            <h3>No pharmacies found</h3>
+            <p>Try a different name or choose another medicine.</p>
+            <a href="{{ url_for('pharmacies') }}" class="btn">Show all pharmacies</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

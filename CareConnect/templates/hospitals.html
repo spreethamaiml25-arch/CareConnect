@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Hospitals{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-flask"></i> Demonstration data</span>
+        <h1>Hospital Availability</h1>
+        <p>View sample ICU and general bed availability, emergency status and contact details.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+
+        <div class="demo-notice danger">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span><strong>Sample data only.</strong> The hospitals, bed counts and update times on this page are fictional. Do not use this page for real emergency decisions. In a real emergency, call your local emergency number or go to the nearest hospital.</span>
+        </div>
+
+        <!-- Search / filter form -->
+        <form class="filter-bar" method="get" action="{{ url_for('hospitals') }}">
+            <div class="filter-group">
+                <label for="q">Search by hospital name</label>
+                <input type="text" id="q" name="q" value="{{ query }}" placeholder="e.g. Lakeview">
+            </div>
+
+            <div class="filter-group">
+                <label for="availability">Availability</label>
+                <select id="availability" name="availability">
+                    <option value="all" {% if availability == 'all' %}selected{% endif %}>All hospitals</option>
+                    <option value="icu" {% if availability == 'icu' %}selected{% endif %}>ICU beds available</option>
+                    <option value="general" {% if availability == 'general' %}selected{% endif %}>General beds available</option>
+                    <option value="emergency" {% if availability == 'emergency' %}selected{% endif %}>Emergency open</option>
+                    <option value="full" {% if availability == 'full' %}selected{% endif %}>No beds available</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="area">Area</label>
+                <select id="area" name="area">
+                    <option value="all" {% if area == 'all' %}selected{% endif %}>All areas</option>
+                    {% for a in areas %}
+                    <option value="{{ a }}" {% if area == a %}selected{% endif %}>{{ a }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Apply</button>
+                <a href="{{ url_for('hospitals') }}" class="reset-link">Reset</a>
+            </div>
+        </form>
+
+        <p class="results-info">Showing <strong>{{ hospitals|length }}</strong> of {{ total }} hospitals</p>
+
+        {% if hospitals %}
+        <div class="pharmacy-grid">
+            {% for h in hospitals %}
+            <div class="pharmacy-card">
+                <div class="pharmacy-top">
+                    <div class="icon-circle red"><i class="fa-solid fa-hospital"></i></div>
+                    <div>
+                        <h3>{{ h.name }}</h3>
+                        <span class="status-badge {{ h.status_class }}">{{ h.status }}</span>
+                    </div>
+                </div>
+
+                <div class="bed-stats">
+                    <div class="bed-box {% if h.icu_beds == 0 %}zero{% endif %}">
+                        <span class="bed-number">{{ h.icu_beds }}</span>
+                        <span class="bed-label">ICU beds</span>
+                    </div>
+                    <div class="bed-box {% if h.general_beds == 0 %}zero{% endif %}">
+                        <span class="bed-number">{{ h.general_beds }}</span>
+                        <span class="bed-label">General beds</span>
+                    </div>
+                </div>
+
+                <ul class="pharmacy-info">
+                    <li><i class="fa-solid fa-location-dot"></i> {{ h.address }}</li>
+                    <li>
+                        <i class="fa-solid fa-truck-medical"></i>
+                        {% if h.emergency %}
+                            <span class="emergency yes">Emergency open</span>
+                        {% else %}
+                            <span class="emergency no">No emergency service</span>
+                        {% endif %}
+                    </li>
+                    <li><i class="fa-solid fa-phone"></i> {{ h.phone }} <small>(demo number)</small></li>
+                    <li><i class="fa-solid fa-clock"></i> Updated: {{ h.last_updated }} <small>(sample)</small></li>
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fa-solid fa-hospital"></i>
+            <h3>No hospitals found</h3>
+            <p>Try a different name or change the filters.</p>
+            <a href="{{ url_for('hospitals') }}" class="btn">Show all hospitals</a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

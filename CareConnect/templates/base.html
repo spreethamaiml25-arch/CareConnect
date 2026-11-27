@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CareConnect{% endblock %} | CareConnect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                CareConnect
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Home</a>
+                <a href="{{ url_for('medicines') }}" class="{{ 'active' if request.endpoint == 'medicines' }}">Medicines</a>
+                <a href="{{ url_for('pharmacies') }}" class="{{ 'active' if request.endpoint == 'pharmacies' }}">Pharmacies</a>
+                <a href="{{ url_for('hospitals') }}" class="{{ 'active' if request.endpoint == 'hospitals' }}">Hospitals</a>
+                <a href="{{ url_for('wellness') }}" class="{{ 'active' if request.endpoint == 'wellness' }}">Wellness</a>
+                <a href="{{ url_for('appointments') }}" class="btn btn-small">Book Appointment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="{{ url_for('index') }}" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></span>
+                    CareConnect
+                </a>
+                <p>A college mini-project that brings medicines, pharmacies, hospitals and wellness services together in one place.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="{{ url_for('medicines') }}">Medicines</a>
+                <a href="{{ url_for('pharmacies') }}">Pharmacies</a>
+                <a href="{{ url_for('hospitals') }}">Hospitals</a>
+                <a href="{{ url_for('wellness') }}">Wellness</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="{{ url_for('appointments') }}">Book Appointment</a>
+                <a href="{{ url_for('admin') }}">Admin Dashboard</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p><i class="fa-solid fa-circle-info"></i>
+               Demonstration project. All data shown is sample data, not real pharmacy or hospital information, and must not be used for medical or emergency decisions.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

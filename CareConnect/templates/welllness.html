@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Wellness{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge"><i class="fa-solid fa-flask"></i> Demonstration data</span>
+        <h1>Wellness &amp; Appointments</h1>
+        <p>Browse physiotherapy, chiropractic, consultation and massage services and request a booking.</p>
+    </div>
+</section>
+
+<section class="section-tight">
+    <div class="container">
+
+        <div class="demo-notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>The clinics, locations and prices here are fictional samples. Booking is a demonstration only, so no real appointment is made.</span>
+        </div>
+
+        <div class="pharmacy-grid">
+            {% for s in services %}
+            <div class="pharmacy-card">
+                <div class="pharmacy-top">
+                    <div class="icon-circle green"><i class="fa-solid {{ s.icon }}"></i></div>
+                    <div>
+                        <span class="tag">{{ s.category }}</span>
+                        <h3>{{ s.name }}</h3>
+                    </div>
+                </div>
+
+                <p class="service-desc">{{ s.description }}</p>
+
+                <ul class="pharmacy-info">
+                    <li><i class="fa-solid fa-house-medical"></i> {{ s.provider }}</li>
+                    <li><i class="fa-solid fa-location-dot"></i> {{ s.location }}</li>
+                    <li><i class="fa-solid fa-clock"></i> About {{ s.duration }} minutes</li>
+                </ul>
+
+                <div class="card-footer">
+                    <div class="price">₹{{ "{:,}".format(s.price) }} <small>(sample)</small></div>
+                    <a href="{{ url_for('appointments', service=s.id) }}" class="btn btn-small">
+                        <i class="fa-solid fa-calendar-check"></i> Book appointment
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
